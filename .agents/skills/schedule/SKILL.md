@@ -6,7 +6,7 @@ schedule: "When orders are empty or after backlog changes"
 
 # Schedule
 
-Read `brain/todos.md` for backlog items. Write `.noodle/orders-next.json` with orders for each unchecked item.
+Read `todos.md` for backlog items. Write `.noodle/orders-next.json` with orders for each unchecked item.
 
 Each order has a single execute stage:
 
