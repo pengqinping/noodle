@@ -20,7 +20,7 @@ Each order has a single execute stage:
       "stages": [
         {
           "do": "execute",
-          "provider": "claude",
+          "with": "claude",
           "model": "glm-4.7",
           "runtime": "process"
         }
