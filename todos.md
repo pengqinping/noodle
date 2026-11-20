@@ -8,4 +8,3 @@
 2. [ ] Write a README explaining what this project does
 
 ## Inbox
-3. [ ] 测试项
