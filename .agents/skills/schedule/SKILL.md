@@ -17,15 +17,12 @@ Each order has a single execute stage:
       "id": "1",
       "title": "the backlog item title",
       "rationale": "unchecked backlog item ready for work",
-      "status": "active",
       "stages": [
         {
-          "task_key": "execute",
-          "skill": "execute",
+          "do": "execute",
           "provider": "claude",
           "model": "claude-sonnet-4-6",
-          "runtime": "process",
-          "status": "pending"
+          "runtime": "process"
         }
       ]
     }
