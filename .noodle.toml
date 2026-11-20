@@ -2,7 +2,7 @@ mode = "auto"
 
 [routing.defaults]
 provider = "claude"
-model = "claude-sonnet-4-6"
+model = "glm-4.7"
 
 [skills]
 paths = [".agents/skills"]

@@ -21,7 +21,7 @@ Each order has a single execute stage:
         {
           "do": "execute",
           "provider": "claude",
-          "model": "claude-sonnet-4-6",
+          "model": "glm-4.7",
           "runtime": "process"
         }
       ]
