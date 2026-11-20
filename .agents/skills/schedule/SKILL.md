@@ -31,3 +31,9 @@ Each order has a single execute stage:
 ```
 
 When no unchecked items remain, write `{"orders": []}`.
+
+## Constraints
+
+- An order may ONLY contain these top-level fields: `id`, `title`, `rationale`, `plan`, `stages`.
+- NEVER put `extra_prompt`, `prompt`, `do`, `with`, `model`, or `runtime` at the order top level. Stage fields belong inside each stage object only.
+- Optional guidance for the cook goes inside a stage as `"extra_prompt": "<instructions>"` (max ~1000 chars).
