@@ -1,15 +1,16 @@
 #!/bin/sh
-set -eu
+# Wrapper: run the original backlog adapter, then auto-commit todos.md so the
+# root checkout stays clean for noodle's merge queue.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+BASE="$(basename "$0" .orig)"
 
-id=${1:-}
-[ -n "$id" ] || { echo "id required" >&2; exit 1; }
-TODOS_FILE="${NOODLE_TODOS_FILE:-todos.md}"
-[ -f "$TODOS_FILE" ] || { echo "todos file not found" >&2; exit 1; }
+"$DIR/$BASE.orig" "$@"
+status=$?
 
-payload=$(cat)
-title=$(printf '%s' "$payload" | sed -n 's/.*"title"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
-[ -n "$title" ] || { echo "title required" >&2; exit 1; }
-
-tmp="$TODOS_FILE.tmp"
-sed -E "s/^(${id}\. \[[ xX]\] ).*/\\1${title}/" "$TODOS_FILE" > "$tmp"
-mv "$tmp" "$TODOS_FILE"
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  if ! git diff --quiet -- todos.md 2>/dev/null || ! git diff --cached --quiet -- todos.md 2>/dev/null; then
+    git add todos.md 2>/dev/null
+    git commit -q -m "chore(backlog): update todos via $BASE" -- todos.md 2>/dev/null || true
+  fi
+fi
+exit $status

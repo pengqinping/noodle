@@ -1,45 +1,16 @@
 #!/bin/sh
-set -eu
+# Wrapper: run the original backlog adapter, then auto-commit todos.md so the
+# root checkout stays clean for noodle's merge queue.
+DIR="$(cd "$(dirname "$0")" && pwd)"
+BASE="$(basename "$0" .orig)"
 
-TODOS_FILE="${NOODLE_TODOS_FILE:-todos.md}"
-mkdir -p "$(dirname "$TODOS_FILE")"
-[ -f "$TODOS_FILE" ] || {
-  cat > "$TODOS_FILE" <<'INIT'
-# Todos
+"$DIR/$BASE.orig" "$@"
+status=$?
 
-<!-- next-id: 1 -->
-
-## Inbox
-INIT
-}
-
-payload=$(cat)
-title=$(printf '%s' "$payload" | sed -n 's/.*"title"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
-section=$(printf '%s' "$payload" | sed -n 's/.*"section"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n1)
-[ -n "$title" ] || { echo "title required" >&2; exit 1; }
-[ -n "$section" ] || section="Inbox"
-
-next_id=$(sed -n 's/.*next-id:[[:space:]]*\([0-9][0-9]*\).*/\1/p' "$TODOS_FILE" | head -n1)
-if [ -z "$next_id" ]; then
-  max_id=$(sed -n 's/^\([0-9][0-9]*\)\..*/\1/p' "$TODOS_FILE" | sort -n | tail -n1)
-  [ -n "$max_id" ] || max_id=0
-  next_id=$((max_id + 1))
+if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  if ! git diff --quiet -- todos.md 2>/dev/null || ! git diff --cached --quiet -- todos.md 2>/dev/null; then
+    git add todos.md 2>/dev/null
+    git commit -q -m "chore(backlog): update todos via $BASE" -- todos.md 2>/dev/null || true
+  fi
 fi
-
-if ! grep -q "^##[[:space:]]\+$section$" "$TODOS_FILE"; then
-  printf '\n## %s\n' "$section" >> "$TODOS_FILE"
-fi
-printf '%s. [ ] %s\n' "$next_id" "$title" >> "$TODOS_FILE"
-
-next_next=$((next_id + 1))
-if grep -q 'next-id:' "$TODOS_FILE"; then
-  tmp="$TODOS_FILE.tmp"
-  sed "s/next-id:[[:space:]]*[0-9][0-9]*/next-id: $next_next/" "$TODOS_FILE" > "$tmp"
-  mv "$tmp" "$TODOS_FILE"
-else
-  tmp="$TODOS_FILE.tmp"
-  awk -v n="$next_next" 'NR==2{print ""; print "<!-- next-id: " n " -->"} {print}' "$TODOS_FILE" > "$tmp"
-  mv "$tmp" "$TODOS_FILE"
-fi
-
-echo "$next_id"
+exit $status
