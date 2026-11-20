@@ -7,6 +7,9 @@ model = "glm-4.7"
 [skills]
 paths = [".agents/skills"]
 
+[agents.claude]
+path = "~/noodle-claude-shim"
+
 [concurrency]
 max_concurrency = 1
 
