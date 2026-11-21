@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:#1a1d21; font-family:"SF Mono",Menlo,Monaco,monospace; padding:24px; }
+  .term { background:#0d1117; border-radius:10px; overflow:hidden; margin-bottom:28px;
+          box-shadow:0 8px 30px rgba(0,0,0,.5); width:880px; }
+  .bar { background:#161b22; padding:10px 14px; display:flex; align-items:center; gap:8px; }
+  .dot { width:12px; height:12px; border-radius:50%; }
+  .r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+  .title { margin-left:10px; color:#8b949e; font-size:12px; letter-spacing:.5px; }
+  .body { padding:16px 18px; color:#c9d1d9; font-size:13.5px; line-height:1.75; white-space:pre-wrap; }
+  .p { color:#7ee787; font-weight:bold; }
+  .c { color:#79c0ff; }
+  .dim { color:#8b949e; }
+  .hl { color:#ffa657; }
+  .ok { color:#56d364; }
+  .warn { color:#d29922; }
+</style>
+</head>
+<body>
+
+<div class="term" id="t1">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">安装 noodle 与 Claude Code — zsh</span></div>
+  <div class="body"><span class="p">$</span> <span class="c">brew install</span> poteto/tap/noodle
+<span class="dim">🍺 安装完成（日志略）</span>
+
+<span class="p">$</span> <span class="c">npm install</span> -g @anthropic-ai/claude-code
+<span class="dim">安装完成（日志略）</span>
+
+<span class="p">$</span> noodle --version
+<span class="ok">v0.1.5</span>
+
+<span class="p">$</span> which noodle
+<span class="ok">/usr/local/bin/noodle</span>
+
+<span class="p">$</span> claude --version
+<span class="ok">2.1.329 (Claude Code)</span></div>
+</div>
+
+<div class="term" id="t2">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">技能发现 — zsh</span></div>
+  <div class="body"><span class="p">$</span> <span class="c">noodle skills list</span>
+execute  <span class="dim">…/noodle-demo/.agents/skills</span>  <span class="ok">true</span>  <span class="dim">…/skills/execute</span>
+schedule <span class="dim">…/noodle-demo/.agents/skills</span>  <span class="ok">true</span>  <span class="dim">…/skills/schedule</span>
+
+<span class="dim"># 第三列 true = 带 schedule 字段，可被调度器自动排期</span></div>
+</div>
+
+<div class="term" id="t3">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">noodle start — 循环控制台（关键日志）</span></div>
+  <div class="body"><span class="p">$</span> noodle start
+<span class="dim">INFO</span> api: start initialized project=<span class="dim">…/noodle-demo</span> server_enabled=true
+<span class="dim">INFO</span> api: startup injected schedule order
+<span class="dim">INFO</span> api: listening component=server <span class="hl">addr=localhost:3000</span>
+<span class="dim">INFO</span> api: <span class="hl">schedule dispatched</span> session=schedule-…767a8a attempt=0
+<span class="dim">INFO</span> api: <span class="ok">orders-next promoted</span>
+<span class="dim">INFO</span> api: <span class="hl">cook dispatched</span> order=1 stage=0 session=1-0-execute-… <span class="hl">worktree=1-0-execute</span>
+<span class="dim">INFO</span> api: cook queued for merge order=1
+<span class="dim">INFO</span> api: <span class="ok">cook merged order=1</span> worktree=1-0-execute
+<span class="dim">INFO</span> api: <span class="hl">cook dispatched</span> order=2 stage=0 session=2-0-execute-… <span class="hl">worktree=2-0-execute</span>
+<span class="dim">INFO</span> api: <span class="ok">cook merged order=2</span> worktree=2-0-execute
+<span class="dim">INFO</span> api: state changed from=running <span class="ok">to=idle</span>   <span class="dim"># backlog 清空，循环歇业</span></div>
+</div>
+
+<div class="term" id="t4">
+  <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="title">验收成果 — zsh</span></div>
+  <div class="body"><span class="p">$</span> <span class="c">git log</span> --oneline
+<span class="hl">cb6957d chore(backlog): update todos via backlog-done</span>
+<span class="hl">cfdfdc2 docs: add project README</span>            <span class="dim">← agent 写的</span>
+<span class="hl">b1f578d feat(cli): add hello-world command</span>  <span class="dim">← agent 写的</span>
+<span class="dim">85364c1 fix: constrain schedule skill to order-level fields
+33c6f34 chore: pre-ignore .worktrees to keep merge queue clean</span>
+
+<span class="p">$</span> ./bin/hello-world
+<span class="ok">Hello from Noodle</span>
+
+<span class="p">$</span> noodle status
+<span class="ok">no active cooks | orders=0 | loop=idle</span></div>
+</div>
+
+</body>
+</html>
