@@ -1,0 +1,23 @@
+mode = "auto"
+
+[routing.defaults]
+provider = "claude"
+model = "glm-4.7"
+
+[skills]
+paths = [".agents/skills"]
+
+[agents.claude]
+path = "~/noodle-claude-shim"
+
+[concurrency]
+max_concurrency = 1
+
+[adapters.backlog]
+skill = "backlog"
+
+[adapters.backlog.scripts]
+sync = "adapters/backlog-sync"
+add = "adapters/backlog-add"
+done = "adapters/backlog-done"
+edit = "adapters/backlog-edit"
